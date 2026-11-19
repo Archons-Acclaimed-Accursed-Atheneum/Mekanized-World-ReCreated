@@ -32,13 +32,22 @@ registerMaterial('aluminum', {
   display: 'Aluminium', element: 'Al',
   molten: true,
   processing: { energy: 1.0, duration: 1.0 },
-  flags: extendedFlags, color: 0xBFC9D0, set: 'metallic'
+  flags: allFlags, color: 0xBFC9D0, set: 'metallic'
+})
+
+registerMaterial('argon', {
+  display: 'Argon', element: 'Ar',
+  gaseous: true,
+  liquid: true,
+  temperature: 87,
+  processing: { energy: 1.0, duration: 1.0 },
+  flags: ['noIngot', 'noDust'], color: 0x00FF00, set: 'dull'
 })
 
 registerMaterial('arsenic', {
   display: 'Arsenic', element: 'As',
   molten: true,
-  flags: [], color: 0x77766D, set: 'dull',
+  flags: ['noIngot'], color: 0x77766D, set: 'dull',
   toxicity: { type: 'systemic' }
 })
 
@@ -47,6 +56,13 @@ registerMaterial('awakened_draconium', {
   molten: true,
   processing: { energy: 10.0, duration: 10.0 },
   flags: basicFlags, color: 0xFC5B00, set: 'shiny'
+})
+
+registerMaterial('barium', {
+  display: 'Barium', element: 'Ba',
+  molten: true,
+  processing: { energy: 1.0, duration: 1.0 },
+  flags: ['Ingot'], color: 0x83824C, set: 'metallic'
 })
 
 registerMaterial('beryllium', {
@@ -75,6 +91,13 @@ registerMaterial('carbon', {
   display: 'Carbon', element: 'C',
   processing: { energy: 1.0, duration: 1.0 },
   flags: basicFlags, color: 0x292929, set: 'dull'
+})
+
+registerMaterial('chlorine', {
+  display: 'Chlorine', element: 'Cl',
+  gaseous: true,
+  processing: { energy: 1.0, duration: 1.0 },
+  flags: ['noIngot'], color: 0xFFFF00, set: 'dull'
 })
 
 registerMaterial('chromium', {
@@ -110,6 +133,15 @@ registerMaterial('gold', {
   molten: true,
   processing: { energy: 0.9, duration: 1.5 },
   flags: allFlags.concat(['noHot']), color: 0xFAF25E, set: 'shiny'
+})
+
+registerMaterial('helium', {
+  display: 'Helium', element: 'He',
+  gaseous: true,
+  liquid: true,
+  temperature: 4,
+  processing: { energy: 1.0, duration: 1.0 },
+  flags: ['noIngot'], color: 0xF5F0D0, set: 'dull'
 })
 
 registerMaterial('hydrogen', {
@@ -187,6 +219,13 @@ registerMaterial('nickel', {
   flags: basicFlags.concat(['noHot']), color: 0xD0CB8F, set: 'metallic'
 })
 
+registerMaterial('niobium', {
+  display: 'Niobium', element: 'Nb',
+  molten: true,
+  processing: { energy: 1.0, duration: 1.0 },
+  flags: ['Ingot'], color: 0xBEB4C8, set: 'metallic'
+})
+
 registerMaterial('nitrogen', {
   display: 'Nitrogen', element: 'N',
   temperature: 77,
@@ -222,7 +261,7 @@ registerMaterial('palladium', {
 registerMaterial('phosphorus', {
   display: 'Phosphorus', element: 'P',
   processing: { energy: 1.0, duration: 1.0 },
-  flags: [], color: 0xD9B15D, set: 'dull'
+  flags: ['noIngot'], color: 0xD9B15D, set: 'dull'
 })
 
 registerMaterial('platinum', {
@@ -264,7 +303,7 @@ registerMaterial('sulfur', {
   display: 'Sulfur', element: 'S',
   molten: true,
   processing: { energy: 1.0, duration: 1.0 },
-  flags: [], color: 0xE8D64B, set: 'dull',
+  flags: ['noIngot'], color: 0xE8D64B, set: 'dull',
   toxicity: { type: 'nausea' }
 })
 
@@ -387,6 +426,19 @@ registerMaterial('obsidian', {
   set: 'shiny'
 })
 
+registerMaterial('soldering_alloy', {
+  display: 'Soldering Alloy',
+  composition: [
+    ['tin', 4],
+    ['zinc', 4],
+    ['lead', 1]
+  ],
+  molten: true,
+  flags: ['noIngot'],
+  color: 0x9696a0,
+  set: 'metallic'
+})
+
 
 // ============================================================
 // FIRST GENERATION — ELEMENTAL COMPOUNDS
@@ -401,7 +453,7 @@ registerMaterial('albite', {
     ['oxygen', 8]
   ],
   processing: { energy: 1.1, duration: 1.1 },
-  flags: ['noHot'], color: 0xE5E2D8, set: 'dull'
+  flags: ['noIngot'], color: 0xE5E2D8, set: 'dull'
 })
 
 registerMaterial('asbestos', {
@@ -413,7 +465,7 @@ registerMaterial('asbestos', {
     ['oxygen', 9]
   ],
   processing: { energy: 0.3, duration: 0.3 },
-  flags: ['noHot'], color: 0xE6E6E6, set: 'dull',
+  flags: ['noIngot'], color: 0xE6E6E6, set: 'dull',
   toxicity: { type: 'respiratory' }
 })
 
@@ -429,7 +481,7 @@ registerMaterial('biotite', {
     ['hydrogen', 2]
   ],
   processing: { energy: 1.2, duration: 1.2 },
-  flags: [], color: 0x39313A, set: 'dull'
+  flags: ['noIngot'], color: 0x39313A, set: 'dull'
 })
 
 registerMaterial('hornblende', {
@@ -444,7 +496,7 @@ registerMaterial('hornblende', {
     ['hydrogen', 2]
   ],
   processing: { energy: 1.2, duration: 1.2 },
-  flags: [], color: 0x39483C, set: 'dull'
+  flags: ['noIngot'], color: 0x39483C, set: 'dull'
 })
 
 registerMaterial('niter', {
@@ -468,8 +520,93 @@ registerMaterial('orthoclase', {
     ['oxygen', 8]
   ],
   processing: { energy: 1.1, duration: 1.1 },
-  flags: [], color: 0xD9A47C, set: 'dull'
+  flags: ['noIngot'], color: 0xD9A47C, set: 'dull'
 })
+
+registerMaterial('sodium_hydroxide', {
+  display: 'Sodium Hydroxide',
+  composition: [
+    ['sodium', 1],
+    ['oxygen', 1],
+    ['hydrogen', 1]
+  ],
+  solution: true,
+  molten: true,
+  color: 0x003380, set: 'dull',
+  flags: ['noIngot']
+})
+
+registerMaterial('pyrochlore', {
+  display: 'Pyrochlore',
+  composition: [
+    ['calcium', 2],
+    ['niobium', 2],
+    ['oxygen', 7]
+  ],
+  form: 'gem',
+  color: 0x2B1100, set: 'dull'
+})
+
+// ============================================================
+// why are we getting into biochemistry so early?
+// ============================================================
+
+registerMaterial('tallow', {
+  display: 'Tallow',
+  flags: ['noIngot', 'noHot'], color: 0xF5F0DC, set: 'dull'
+})
+
+registerMaterial('rendered_fat', {
+  display: 'Rendered Fat',
+  liquid: true, set: 'dull',
+  flags: ['noDust', 'noIngot'], color: 0xEDE5A0
+})
+
+registerMaterial('cholesterol', {
+  display: 'Cholesterol',
+  composition: [
+    ['carbon', 27],
+    ['hydrogen', 46],
+    ['oxygen', 1]
+  ],
+  liquid: true, set: 'shiny',
+  flags: ['noDust', 'noIngot'], color: 0xD4C85A
+})
+
+registerMaterial('unsaponified_cholesterol', {
+  display: 'Unsaponified Cholesterol',
+  composition: [
+    ['cholesterol', 1],
+    ['calcium', 4]
+  ],
+  liquid: true, set: 'dull',
+  flags: ['noDust', 'noIngot'], color: 0xE8E070
+})
+
+registerMaterial('pregnenolone', {
+  display: 'Pregnenolone',
+  liquid: true, set: 'dull',
+  flags: ['noDust', 'noIngot'], color: 0x1A6B8A
+})
+
+registerMaterial('isocaproaldehyde', {
+  display: 'Isocaproaldehyde',
+  liquid: true, set: 'dull',
+  flags: ['noDust', 'noIngot'], color: 0x1A6B8A
+})
+
+registerMaterial('11_deoxycortisol', {
+  display: '11-Deoxycortisol',
+  liquid: true, set: 'dull',
+  flags: ['noDust', 'noIngot'], color: 0x4A8A3A
+})
+
+registerMaterial('cortisol', {
+  display: 'Corticosteroid',
+  liquid: true, set: 'dull',
+  flags: ['noDust', 'noIngot'], color: 0xE8B86D
+})
+
 
 
 // ============================================================
@@ -486,7 +623,7 @@ registerMaterial('redstone', {
     ['mercury', 3]
   ],
   processing: { energy: 1.0, duration: 1.0 },
-  flags: [], color: 0xC92828, set: 'shiny'
+  flags: ['noIngot'], color: 0xC92828, set: 'shiny'
 })
 
 registerMaterial('glowstone', {
@@ -496,7 +633,19 @@ registerMaterial('glowstone', {
     ['gold', 1]
   ],
   processing: { energy: 1.0, duration: 1.0 },
-  flags: [], color: 0xF5D66B, set: 'shiny'
+  flags: ['noIngot'], color: 0xF5D66B, set: 'shiny'
+})
+
+registerMaterial('bncf', {
+  display: 'Barium-Niobium-Calcium-Ferrite Perovskite',
+  composition: [
+    ['barium', 1],
+    ['pyrochlore', 2],
+    ['iron', 1]
+  ],
+  molten: true, set: 'metallic',
+  flags: ['Ingot', 'noHot'],
+  color: 0x3D2210
 })
 
 
@@ -511,7 +660,7 @@ registerMaterial('andesite', {
     ['niter', 1]
   ],
   processing: { energy: 1.25, duration: 0.9 },
-  flags: [], color: 0xBEBEBE, set: 'dull'
+  flags: ['noIngot'], color: 0xBEBEBE, set: 'dull'
 })
 
 registerMaterial('diorite', {
@@ -522,7 +671,7 @@ registerMaterial('diorite', {
     ['biotite', 2]
   ],
   processing: { energy: 1.4, duration: 1.4 },
-  flags: [], color: 0xC5C5C5, set: 'dull'
+  flags: ['noIngot'], color: 0xC5C5C5, set: 'dull'
 })
 
 registerMaterial('granite', {
@@ -534,7 +683,7 @@ registerMaterial('granite', {
     ['biotite', 1]
   ],
   processing: { energy: 1.5, duration: 1.5 },
-  flags: [], color: 0xCFA18C, set: 'shiny'
+  flags: ['noIngot'], color: 0xCFA18C, set: 'shiny'
 })
 
 registerMaterial('igneous_alloy', {

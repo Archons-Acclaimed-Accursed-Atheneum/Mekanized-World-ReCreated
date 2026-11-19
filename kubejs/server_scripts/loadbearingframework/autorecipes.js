@@ -20,7 +20,9 @@ ServerEvents.recipes(auto => {
     'brass',
     'gold',
     'zinc',
-    'igneous_alloy'
+    'igneous_alloy',
+    'lead',
+    'tin'
   ]
 
   // Create spout amounts.
@@ -282,16 +284,15 @@ var assembly = function(output, input, sequence, loops) {
 
     if (has(mat, 'Ingot')) {
       auto.remove({
+        mod: 'nuclearcraft',
         type: 'minecraft:smelting',
-        output: '#c:ingots/' + id
-      })
-      auto.remove({
-        mod: 'moremekanismprocessing',
-        output: /^(?!.*dirty).*:.*_dust$/
-    })
-      // Dust -> Ingot via smelting
+        output: `kubejs:${mat.id}_ingot`
+      })}
+    if (has(mat, 'Ingot') && !has(mat, 'noDust') && has(mat, 'noHot')) {
+      auto.smelting(ingot, '#c:dusts/' + id, 0, 200)
+      auto.blasting(ingot, '#c:dusts/' + id, 0, 100)
     }
-    if (has(mat, 'Ingot') && has(mat, 'Dust')) {auto.smelting(ingot, '#c:dusts/' + id)}
+
 
     // ------------------------------------------------
     // BLOCK AND NUGGET CONVERSIONS
@@ -479,6 +480,41 @@ var assembly = function(output, input, sequence, loops) {
         ], 3)
       }
 
+      // ------------------------------------------
+      // Soldering Alloy Recipes
+      // ------------------------------------------
+
+            // Double Plate
+      if (has(mat, 'Plate') && has(mat, 'DoublePlate')) {
+        assembly(doublePlate, plate, [
+          fillStep(plate, 'kubejs:molten_soldering_alloy', 10),
+          deployStep(plate, plate),
+        ])
+      }
+
+      // Long Rod
+      if (has(mat, 'Rod') && has(mat, 'LongRod')) {
+        assembly(longRod, rod, [
+          fillStep(rod, 'kubejs:molten_soldering_alloy', 10),
+          deployStep(rod, rod),
+        ])
+      }
+
+      // Gear
+      if (
+        has(mat, 'Bolt') &&
+        has(mat, 'Rod') &&
+        has(mat, 'Plate') &&
+        has(mat, 'Gear')
+      ) {
+        assembly(gear, bolt, [
+          fillStep(bolt, 'kubejs:molten_soldering_alloy', 10),
+          deployStep(bolt, rod),
+          deployStep(bolt, plate),
+        ], 6)
+      }
+
+      
       if (EARLY_MATERIALS.includes(mat.id)) {
         if (has(mat, 'Ingot') && has(mat, 'Plate')) {
           auto.recipes.createdieselgenerators.hammering(plate, ingot)
@@ -488,6 +524,13 @@ var assembly = function(output, input, sequence, loops) {
           auto.recipes.createdieselgenerators.wire_cutting(
             [item(mat, 'Foil', 2)],
             plate
+          )
+        }
+
+        if(has(mat, 'Ingot') && has(mat, 'Rod')) {
+          auto.recipes.createdieselgenerators.wire_cutting(
+            [item(mat, 'Rod')],
+            ingot
           )
         }
       }
@@ -507,7 +550,7 @@ var assembly = function(output, input, sequence, loops) {
   // NUCLEARCRAFT: UNIFY
   // ============================================================
 
-   var moltenMap = {}
+var moltenMap = {}
 
   // Build the complete mapping first.
   for (var mat of global.MATERIALS) {
@@ -542,6 +585,22 @@ var assembly = function(output, input, sequence, loops) {
         moltenMap[oldLiquidId] = newLiquidId
       }
     }
+
+    // GAS
+    if (mat.gaseous === true) {
+      var oldGasId = `nuclearcraft:${mat.id}`
+      var newGasId = `kubejs:${mat.id}`
+
+      var oldGasLoc = $ResourceLocation.tryParse(oldGasId)
+      var newGasLoc = $ResourceLocation.tryParse(newGasId)
+
+      if (
+        $BuiltInRegistries.FLUID.containsKey(oldGasLoc) &&
+        $BuiltInRegistries.FLUID.containsKey(newGasLoc)
+      ) {
+        moltenMap[oldGasId] = newGasId
+      }
+    }
   }
 
 var replacedRecipes = 0
@@ -552,15 +611,14 @@ auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
   var json = recipe.json.deepCopy()
   var changed = false
 
-  // FLUID INPUTS AND OUTPUTS
-  for (var key of ['fluid_inputs', 'fluid_outputs']) {
+  // FLUID INPUTS AND OUTPUTS (array-based)
+  for (var key of ['fluid_inputs', 'fluid_outputs', 'outputs']) {
     var fluids = json.getAsJsonArray(key)
     if (!fluids) continue
 
     for (var entry of fluids) {
       var fluid = entry.getAsJsonObject()
 
-      // Explicit fluid IDs (molten + liquid both live in moltenMap now)
       if (fluid.has('fluid')) {
         var oldFluidId = fluid.get('fluid').getAsString()
         var newFluidId = moltenMap[oldFluidId]
@@ -572,7 +630,6 @@ auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
         }
       }
 
-      // Material fluid tags
       else if (fluid.has('tag')) {
         var oldTag = fluid.get('tag').getAsString()
 
@@ -597,6 +654,22 @@ auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
     }
   }
 
+  // FUSION REACTOR: single-object fluid keys
+  for (var key of ['input_a', 'input_b']) {
+    if (!json.has(key)) continue
+    var single = json.getAsJsonObject(key)
+    if (!single || !single.has('fluid')) continue
+
+    var oldId = single.get('fluid').getAsString()
+    var newId = moltenMap[oldId]
+
+    if (newId) {
+      single.addProperty('fluid', newId)
+      changed = true
+      replacedFluids++
+    }
+  }
+
   // ITEM INPUTS AND OUTPUTS
   for (var key of ['item_inputs', 'item_outputs']) {
     var items = json.getAsJsonArray(key)
@@ -613,7 +686,6 @@ auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
         var ingotTag = `c:ingots/${mat.id}`
         var dustTag = `c:dusts/${mat.id}`
 
-        // Outputs are always ingots
         if (oldTag === ingotTag) {
           newItemId = `kubejs:${mat.id}_ingot`
           break
@@ -624,7 +696,6 @@ auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
           break
         }
 
-        // Inputs can be ingots or dusts
         if (key === 'item_inputs' && oldTag === dustTag) {
           newItemId = `kubejs:${mat.id}_dust`
           break
@@ -641,9 +712,9 @@ auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
   }
 
   if (changed) {
-  recipe.json = json
-  replacedRecipes++
-}
+    recipe.json = json
+    replacedRecipes++
+  }
 })
 
 if (Item.exists(`nuclearcraft:${mat.id}_ingot`)) {
@@ -979,6 +1050,8 @@ if ($BuiltInRegistries.FLUID.containsKey(oldFluidLocation)) {
 
   auto.forEachRecipe({ mod: 'nuclearcraft' }, recipe => {
     var json = recipe.json.deepCopy()
+    if (recipe.getId().includes('fusion') || recipe.getId().includes('chemical_reactor')) {
+}
     var changed = false
 
     for (var key of ['fluid_inputs', 'fluid_outputs']) {
@@ -1236,8 +1309,33 @@ auto.forEachRecipe({ mod: 'tfmg' }, recipe => {
   auto.remove({ id: `nuclearcraft:melter/${mat.id}_dust` })
   auto.remove({ id: `nuclearcraft:ingot_former/${mat.id}` })
   auto.remove({ id: `nuclearcraft:${mat.id}_ingot_from_nugget` })
+  auto.remove({ id: `tfmg:crafting/materials/${mat.id}_ingot_from_compacting`})
+  auto.remove({ id: `tfmg:crafting/materials/${mat.id}_ingot_from_decompacting`})
+  auto.remove({ id: `tfmg:crafting/materials/${mat.id}_nugget_from_decompacting`})
+
+var idsByPath = {}
+for (var loc of $BuiltInRegistries.ITEM.keySet()) {
+    var ns = String(loc.getNamespace())
+    if (ns === 'minecraft' || ns === 'kubejs') continue
+    var path = String(loc.getPath())
+    if (!idsByPath[path]) idsByPath[path] = []
+    idsByPath[path].push(ns + ':' + path)
+}
 
 }
+
+;['ingot', 'dust', 'block'].forEach(function(yeehaw) {
+    var path = mat.id + '_' + yeehaw
+    var target = 'kubejs:' + path
+    if (!Item.exists(target)) return
+
+    var sources = idsByPath[path]
+    if (!sources) return
+
+    sources.forEach(function(id) {
+        auto.replaceOutput({}, id, target)
+    })
+})
 
 
 })
@@ -1254,7 +1352,7 @@ ServerEvents.tags('item', event => {
     }
 
     // tfmg
-    for (var suffix of ['ingot', 'nugget']) {
+    for (var suffix of ['ingot', 'nugget', 'block']) {
       event.removeAllTagsFrom(`tfmg:${mat.id}_${suffix}`)
     }
 

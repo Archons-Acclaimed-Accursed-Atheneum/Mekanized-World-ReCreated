@@ -29,6 +29,8 @@ RecipeViewerEvents.removeEntries('item', event => {
       if (Item.exists(gemId)) event.remove(gemId)
     }
   }
+
+  event.remove('create:andesite_alloy_block')
 })
 
 RecipeViewerEvents.removeEntries('fluid', event => {

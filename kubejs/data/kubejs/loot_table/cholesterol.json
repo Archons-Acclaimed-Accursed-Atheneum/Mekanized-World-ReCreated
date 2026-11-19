@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:cholesterol_wax"
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:calcium_dust"
+        }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:set_count",
+          "count": {
+            "type": "minecraft:uniform",
+            "min": 2,
+            "max": 7
+          }
+        }
+      ]
+    }
+  ]
+}

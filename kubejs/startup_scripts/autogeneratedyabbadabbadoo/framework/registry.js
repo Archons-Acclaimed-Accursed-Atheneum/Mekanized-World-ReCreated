@@ -125,6 +125,7 @@ global.registerMaterial = function(id, data) {
     liquid: data.liquid === true,
     molten: data.molten === true,
     gaseous: data.gaseous === true,
+    solution: data.solution === true,
 
     // Gameplay properties
     toxicity: data.toxicity || null,
