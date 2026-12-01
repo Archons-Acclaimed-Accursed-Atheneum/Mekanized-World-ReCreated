@@ -74,9 +74,7 @@ create.recipes.create.emptying([Fluid.of('kubejs:liquid_unsaponified_cholesterol
 evaporate(['kubejs:cholesterol_wax', 2], 'kubejs:liquid_unsaponified_cholesterol', 10000, 'minecraft:air', 'kubejs:cholesterol')
 melt(['kubejs:liquid_cholesterol', 100], 'kubejs:cholesterol_wax', 400)
 create.recipes.create.mixing([Fluid.of('kubejs:liquid_pregnenolone', 268), Fluid.of('kubejs:liquid_isocaproaldehyde', 132)], [Fluid.of('kubejs:liquid_cholesterol', 360), Fluid.of('water', 40)]).heated()
-create.recipes.create.mixing([Fluid.of('kubejs:hydrogen', 666), Fluid.of('kubejs:oxygen', 333), 'kubejs:bncf_ingot'], [Fluid.of('water', 1000), 'kubejs:bncf_ingot']
-
-
-)
-
+create.recipes.create.mixing([Fluid.of('kubejs:hydrogen', 666), Fluid.of('kubejs:oxygen', 333), 'kubejs:bncf_ingot'], [Fluid.of('water', 1000), 'kubejs:bncf_ingot'])
+create.recipes.create.mixing('8x kubejs:bncf_ingot', ['kubejs:barium_dust', '2x kubejs:pyrochlore_dust', 'kubejs:iron_dust'])
+create.recipes.create.mixing('4x kubejs:bncf_ingot', ['kubejs:barium_dust', 'kubejs:niobium_dust', 'kubejs:calcium_dust', 'kubejs:iron_dust', Fluid.of('kubejs:oxygen', 720)])
 })

@@ -1,14 +1,19 @@
+#Internal: lets new versions update old default values. Do not edit.
+# Default: 1
+# Range: 0 ~ 1000
+configVersion = 2
+
 #Abyssal Ocean world-generation settings.
 #Worldgen changes affect only newly generated chunks. Restarting the world is recommended.
 [worldgen]
 	#LOWER values make Abyssal Ocean more common; HIGHER values make it rarer.
-	#Default: 0.55 (common). Suggested: 0.55 common, 0.70 balanced, 0.78 rare.
-	# Default: 0.55
-	# Range: 0.55 ~ 0.9
-	rarityThreshold = 0.55
+	#Default: 0.44 (most of the open sea). Suggested: 0.44 open sea, 0.55 common, 0.70 balanced, 0.78 rare.
+	# Default: 0.44
+	# Range: 0.3 ~ 0.9
+	rarityThreshold = 0.44
 	#Horizontal diameter multiplier for each continuous region.
-	#This changes region size, not the rarity threshold. Default: 3.0 (2.2.0 and older: 2.0).
-	# Default: 3.0
+	#This changes region size, not the rarity threshold. Default: 4.0 (2.3.1: 3.0, 2.2.0 and older: 2.0).
+	# Default: 4.0
 	# Range: 0.25 ~ 8.0
 	regionScale = 2.0
 	#How much of the selected region reaches the deepest abyssal plain.
@@ -63,14 +68,14 @@
 	structureProtectionRadius = 12
 
 #Relative weights of the Abyssal Ocean sub-biomes.
-#Each value is a share of the abyss: 40/30/21/9 is the default mix.
+#Each value is a share of the abyss: 64/30/21/9 is the default mix (plain abyss is the open-sea default).
 #Set a sub-biome to 0 to disable it completely (for example glacialWeight = 0).
 #Set every alternative to 0 to keep only the plain Abyssal Ocean.
 [variants]
-	#Plain Abyssal Ocean. Default: 40.
-	# Default: 40
+	#Plain Abyssal Ocean. Default: 64.
+	# Default: 64
 	# Range: 0 ~ 100
-	plainWeight = 40
+	plainWeight = 64
 	#Volcanic Abyssal Ocean. Default: 30.
 	# Default: 30
 	# Range: 0 ~ 100
@@ -87,3 +92,28 @@
 	#true: every sub-biome uses the plain abyss water color, hiding biome borders on maps.
 	#Applied when the world/server starts.
 	uniformSurfaceWater = false
+
+#Hadal layer: the Overworld now reaches Y -2032 (about 11,000 m below the surface).
+#Other terrain is untouched; only Abyssal Ocean trenches cut through the old bedrock floor.
+[hadal]
+	#Generate hadal trenches that descend through the bedrock to the bottom of the world. Default: true.
+	hadalTrenches = true
+	#Width multiplier of the hadal trenches. Default: 1.0.
+	# Default: 1.0
+	# Range: 0.25 ~ 3.0
+	hadalTrenchWidth = 1.0
+	#How far (blocks) the plain and barren abyssal floor sinks below the old Y -64 floor.
+	#180 puts the abyssal plain around Y -238 (about 1,600 m). 0 = the old floor. Default: 180.
+	# Default: 180
+	# Range: 0 ~ 600
+	abyssalPlainDepth = 180
+	#Extend the Overworld down to Y -2032 (the hadal layer). Default: true.
+	#false: the Overworld keeps the vanilla floor (Y -64); trenches and the deeper abyssal plain are disabled.
+	#Use false in modpacks where another world-generation mod conflicts with the deeper world.
+	#Needs a restart. Existing worlds keep the height they were created with only if this stays the same:
+	#turning it off in a world that already has the hadal layer deletes everything below Y -64.
+	hadalLayer = true
+	#Luminous Reefs: about one plain abyss region in four is covered in giant glowing corals. Default: true.
+	luminousReefs = true
+	#Sunken temples on the floor of the deepest trenches. Default: true.
+	sunkenTemples = true

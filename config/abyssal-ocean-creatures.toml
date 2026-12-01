@@ -45,6 +45,18 @@
 	# Default: 160
 	# Range: 16 ~ 512
 	giantChunkLoadingRange = 160
+	#Hadal Serpent, Drowned Titan and Eye Crown haunt divers below 800 m in the Abyssal Ocean.
+	deepLeviathans = true
+	#1 in N chance, every 20 seconds below 800 m, that a deep leviathan finds you.
+	# Default: 6
+	# Range: 1 ~ 10000
+	deepLeviathanOdds = 6
+	#The Rising Colossus now and then climbs out of the abyss near players on the open sea.
+	risingColossus = true
+	#1 in N chance, every 20 seconds on the Abyssal Ocean surface, that the Colossus rises.
+	# Default: 30
+	# Range: 1 ~ 100000
+	risingColossusOdds = 30
 
 #Volcanic Abyss hazards.
 [volcanic]

@@ -43,12 +43,3 @@ routing_hide_neighbours = false
 		# Range: > -2147483648
 		y = 2147483647
 		pinned = false
-
-	[windows.refinery_frequency]
-		# Default: 2147483647
-		# Range: > -2147483648
-		x = 2147483647
-		# Default: 2147483647
-		# Range: > -2147483648
-		y = 2147483647
-		pinned = false

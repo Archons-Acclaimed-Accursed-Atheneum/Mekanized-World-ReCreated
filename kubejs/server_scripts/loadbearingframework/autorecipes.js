@@ -1300,6 +1300,8 @@ auto.forEachRecipe({ mod: 'tfmg' }, recipe => {
   if (changed) {
     recipe.json = json
   }
+})
+
 
   for (var mat of global.MATERIALS) {
   auto.remove({ id: `mekanism:processing/${mat.id}/dust/from_ingot` })
@@ -1312,33 +1314,83 @@ auto.forEachRecipe({ mod: 'tfmg' }, recipe => {
   auto.remove({ id: `tfmg:crafting/materials/${mat.id}_ingot_from_compacting`})
   auto.remove({ id: `tfmg:crafting/materials/${mat.id}_ingot_from_decompacting`})
   auto.remove({ id: `tfmg:crafting/materials/${mat.id}_nugget_from_decompacting`})
+  }
 
-var idsByPath = {}
-for (var loc of $BuiltInRegistries.ITEM.keySet()) {
-    var ns = String(loc.getNamespace())
-    if (ns === 'minecraft' || ns === 'kubejs') continue
-    var path = String(loc.getPath())
-    if (!idsByPath[path]) idsByPath[path] = []
-    idsByPath[path].push(ns + ':' + path)
+var MAT_IDS = {}
+for (var mat of global.MATERIALS) MAT_IDS[mat.id] = true
+
+var TYPES = /^(?!kubejs:)[a-z0-9_.\-]+:([a-z0-9_.\/\-]+)_(ingot|dust|plate|nugget|block)$/
+var cache = {}
+
+var swapId = function (id) {
+  if (id in cache) return cache[id]
+  var out = null
+  var m = TYPES.exec(id)
+  if (m && MAT_IDS[m[1]]) {
+    var target = 'kubejs:' + m[1] + '_' + m[2]
+    if (Item.exists(target)) out = target
+  }
+  cache[id] = out
+  return out
 }
 
+var ID_RE = /"([a-z0-9_.\-]+:[a-z0-9_.\/\-]+)"/g
+
+var swapIn = function (el) {
+  var changed = false
+  if (el.isJsonObject()) {
+    var o = el.getAsJsonObject()
+    var keys = o.keySet().toArray()
+    for (var k = 0; k < keys.length; k++) {
+      var key = String(keys[k])
+      var child = o.get(key)
+      if (child.isJsonPrimitive()) {
+        if (key === 'id' || key === 'item') {
+          var t = swapId(String(child.getAsString()))
+          if (t) { o.addProperty(key, t); changed = true }
+        }
+      } else if (swapIn(child)) changed = true
+    }
+  } else if (el.isJsonArray()) {
+    var a = el.getAsJsonArray()
+    for (var n = 0; n < a.size(); n++) {
+      var c = a.get(n)
+      if (!c.isJsonPrimitive() && swapIn(c)) changed = true
+    }
+  }
+  return changed
 }
 
-;['ingot', 'dust', 'block'].forEach(function(yeehaw) {
-    var path = mat.id + '_' + yeehaw
-    var target = 'kubejs:' + path
-    if (!Item.exists(target)) return
+auto.forEachRecipe({}, function (r) {
+  var src = r.json
+  if (!src) return
 
-    var sources = idsByPath[path]
-    if (!sources) return
+  var text = String(src)
+  var hit = false
+  var m
+  ID_RE.lastIndex = 0
+  while ((m = ID_RE.exec(text)) !== null) {
+    if (swapId(m[1])) { hit = true; break }
+  }
+  if (!hit) return
 
-    sources.forEach(function(id) {
-        auto.replaceOutput({}, id, target)
-    })
+  var json = src.deepCopy()
+  var changed = false
+  var keys = json.keySet().toArray()
+  for (var i = 0; i < keys.length; i++) {
+    var key = String(keys[i])
+    if (!/output|result/.test(key)) continue
+    var child = json.get(key)
+    if (child.isJsonPrimitive()) {
+      var t = swapId(String(child.getAsString()))
+      if (t) { json.addProperty(key, t); changed = true }
+    } else if (swapIn(child)) {
+      changed = true
+    }
+  }
+  if (changed) r.json = json
 })
-
-
-})
+  
 
 
 })
@@ -1359,6 +1411,13 @@ ServerEvents.tags('item', event => {
     // moremekanismprocessing
     event.removeAllTagsFrom(`moremekanismprocessing:${mat.id}_ingot`)
     event.removeAllTagsFrom(`moremekanismprocessing:dust_${mat.id}`)
+
+    // mekanism
+
+    event.removeAllTagsFrom(`mekanism:ingot_${mat.id}`)
+    event.removeAllTagsFrom(`mekanism:dust_${mat.id}`)
+    event.removeAllTagsFrom(`mekanism:block_${mat.id}`)
+    event.removeAllTagsFrom(`mekanism:nugget_${mat.id}`)
 
     if (mat.form === 'gem') {
       event.removeAllTagsFrom(`moremekanismprocessing:gem_${mat.id}`)

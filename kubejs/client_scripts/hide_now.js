@@ -31,6 +31,8 @@ RecipeViewerEvents.removeEntries('item', event => {
   }
 
   event.remove('create:andesite_alloy_block')
+  event.remove('createcasing:andesite_sheet')
+  event.remove('create:andesite_alloy')
 })
 
 RecipeViewerEvents.removeEntries('fluid', event => {

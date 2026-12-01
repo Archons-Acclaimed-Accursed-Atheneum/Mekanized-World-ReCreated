@@ -44,11 +44,11 @@
 	# Default: 4.0
 	# Range: 0.0 ~ 64.0
 	energyMultiplier = 4.0
-	#Hard cap on blocks mined by one Quantum Digital Miner in a single tick.
+	#Hard cap on blocks mined by one Quantum Digital Miner in one run of its work. A Time Overclocker runs the work several times in a game tick: see maxBlocksPerGameTick.
 	# Default: 8
 	# Range: 1 ~ 64
 	maxBlocksPerTick = 8
-	#Hard cap on target positions examined in a single tick, including positions that changed since the search.
+	#Hard cap on target positions examined in a whole game tick, however many times a Time Overclocker runs the work in it, including positions that changed since the search.
 	# Default: 512
 	# Range: 16 ~ 65536
 	maxChecksPerTick = 512
@@ -66,7 +66,7 @@
 	searchMaxPendingChunks = 8
 	#Log search, frequency and relocation details at INFO level (debugging only).
 	verboseLogs = false
-	#Set by the mod, no need to touch it. Until it is true, a speedMultiplier of 4.0 (the default before 1.3) is moved to the new default once, at the next load.
+	#Obsolete, read only, removed in 1.4. The world records the migration now; true here only tells that a 1.3.0 world was already migrated.
 	speedMultiplierMigrated = true
 	#Hard cap on blocks mined by one Quantum Digital Miner in a whole game tick, however many times its work is run in it (a Time Overclocker runs it again and again).
 	#maxBlocksPerTick caps one run; this caps all the runs of the tick together.
@@ -262,9 +262,9 @@
 	# Default: 20
 	# Range: 1 ~ 1200
 	intakeRecheckTicks = 20
-	#Allow an immersed Mechanical Pipe (placed in a source, or filled with a bucket) to prime the pump. Adjacent sources never prime it; false disables new intakes.
+	#Allow an immersed Mechanical Pipe (placed in a source, or filled with a bucket) to prime the pump with water or lava. An adjacent source of water or lava never primes it; false disables new water and lava intakes. A Mechanical Pipe can only be filled with water or lava, so other fluids do not depend on this: see otherFluids.
 	fluidloggedPipeIntake = true
-	#Pump fluids other than water and lava (from other mods): their sources are taken like lava's.
+	#Pump fluids other than water and lava (from other mods, Soul Lava for one): a source of such a fluid touching a free side of the last pipe of the intake line primes the pump, and the sources around it are taken like lava's. False limits the pump to water and lava. The server's fluid blacklist (fluids.fluidBlacklist) removes single fluids.
 	otherFluids = true
 	#Least energy each mB of lava kept in place by the Source Stabilizer costs, in Joules, whatever the Energy Upgrades: above what generators get from lava, so the pump is never an energy source.
 	# Default: 50.0
@@ -332,17 +332,17 @@
 	cacheSeconds = 30
 
 [overclocker]
-	#Master switch of the Time Overclocker. Off, it is hidden in JEI, the Basic Time Overclocker recipe is removed (at server start and at /reload) and the blocks already placed do nothing. Only that recipe is hidden: the Overclockers a player already owns stay in the inventory and can still be placed, and the upgrade recipes of the higher tiers are not touched.
+	#Master switch of the Time Overclocker. Off, it is hidden in JEI, EMI and the creative tab, every Time Overclocker recipe (the Basic one and the upgrade recipes of the higher tiers) is removed (at server start and at /reload) and the blocks already placed do nothing. Only the recipes are hidden: the Overclockers a player already owns stay in the inventory and can still be placed.
 	enabled = true
-	#Highest speed a Time Overclocker may give, whatever its tier allows.
+	#Highest speed a Time Overclocker may give, whatever its tier allows. A value between two steps of the speed ladder (16, 32, 64, 256, 1024) is rounded down to the step below: 100 holds the Overclockers at x64.
 	# Default: 1024
 	# Range: 1 ~ 1024
 	maxMultiplier = 1024
-	#Most extra ticks (machine ticks, and random ticks of plants) all Time Overclockers together may add in one server tick.
+	#Most extra ticks (machine ticks, and random ticks of plants) all Time Overclockers together may add in one server tick. The highest value is 100,000; a file saved with a higher one is brought down to it when it loads.
 	# Default: 20000
-	# Range: 0 ~ 1000000
+	# Range: 0 ~ 100000
 	maxExtraTicksPerServerTick = 20000
-	#Block ids a Time Overclocker never accelerates, one per entry (e.g. "mekanismgenerators:fission_reactor_casing"). By default the fission reactor of Mekanism Generators and the three generators that burn nothing (wind, solar, advanced solar) are excluded; the fusion reactor is still accelerated. An Overclocker is never accelerated, whatever this says. Whatever only moves or stores energy (Mekanism's Universal Cables, Energy Cubes, Quantum Entangloporters and Induction Matrix) is never accelerated either, whatever this says; another mod's energy blocks go in the block tag mekanismengineering:overclocker_blacklist. Plants and everything else are accelerated unless listed.
+	#Block ids a Time Overclocker never accelerates, one per entry (e.g. "mekanismgenerators:fission_reactor_casing"). By default the fission reactor of Mekanism Generators, the three generators that burn nothing (wind, solar, advanced solar), fire and lava are excluded; the fusion reactor is still accelerated. An Overclocker is never accelerated, whatever this says. Whatever only moves or stores energy (Mekanism's Universal Cables, Energy Cubes, Quantum Entangloporters and Induction Matrix) is never accelerated either, whatever this says; another mod's energy blocks go in the block tag mekanismengineering:overclocker_blacklist. Plants and everything else are accelerated unless listed.
 	blacklist = ["mekanismgenerators:fission_reactor_casing", "mekanismgenerators:fission_reactor_port", "mekanismgenerators:fission_reactor_logic_adapter", "mekanismgenerators:fission_fuel_assembly", "mekanismgenerators:control_rod_assembly", "mekanismgenerators:wind_generator", "mekanismgenerators:solar_generator", "mekanismgenerators:advanced_solar_generator"]
 
 [alloy_forge]
@@ -364,3 +364,7 @@
 	# Default: 80000
 	# Range: 1 ~ 9223372036854775807
 	energyStorage = 80000
+
+[fluids]
+	#Fluid ids the mod never takes from the world, one per entry (e.g. "minecraft:lava"). It holds for the whole mod: the Industrial Fluid Pump today. Empty by default, so every fluid a bucket can pick up is pumpable. A listed fluid never primes the pump and is no longer taken once it is listed; an entry that is not an id, or names a fluid that is not installed, is ignored with one warning in the log.
+	fluidBlacklist = []

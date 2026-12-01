@@ -1,0 +1,93 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hewwo_3"
+	group: "544E6EF583FFCF96"
+	id: "11243479D63EA64D"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "766F225F09D3319A"
+			rewards: [
+				{
+					id: "3455E1B898C25AB1"
+					item: {
+						count: 1
+						id: "kubejs:darrel"
+					}
+					type: "item"
+				}
+				{
+					id: "70DD291792A6EDEE"
+					item: {
+						components: {
+							"minecraft:custom_name": "{\"color\":\"dark_purple\",\"italic\":false,\"text\":\"Paxel of Khaos\"}"
+							"minecraft:enchantments": {
+								levels: {
+									"minecraft:efficiency": 7
+									"minecraft:fortune": 4
+								}
+							}
+							"minecraft:unbreakable": { }
+						}
+						count: 1
+						id: "mekanismtools:refined_obsidian_paxel"
+					}
+					type: "item"
+				}
+				{
+					id: "5FB75D5D0B692AF1"
+					item: {
+						components: {
+							"sophisticatedcore:number_of_inventory_slots": 81
+							"sophisticatedcore:number_of_upgrade_slots": 3
+						}
+						count: 1
+						id: "sophisticatedbackpacks:gold_backpack"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "56B0AF032781D513"
+					item: {
+						count: 1
+						id: "extradelight:cookie_dough_ice_cream"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "37F7DB92213975BD"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["766F225F09D3319A"]
+			id: "12CE418869E8851B"
+			rewards: [{
+				count: 16
+				id: "084467F709139F02"
+				item: {
+					count: 1
+					id: "extradelight:kimchi_fried_rice"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "73F134AEFBA71D16"
+				observation_type: "block"
+				observe_type: 0
+				timer: 0L
+				to_observe: "kubejs:darrel"
+				type: "observation"
+			}]
+			x: 0.0d
+			y: -3.0d
+		}
+	]
+}

@@ -62,7 +62,7 @@ registerMaterial('barium', {
   display: 'Barium', element: 'Ba',
   molten: true,
   processing: { energy: 1.0, duration: 1.0 },
-  flags: ['Ingot'], color: 0x83824C, set: 'metallic'
+  flags: ['noIngot'], color: 0x83824C, set: 'metallic'
 })
 
 registerMaterial('beryllium', {
@@ -84,20 +84,21 @@ registerMaterial('calcium', {
   display: 'Calcium', element: 'Ca',
   molten: true,
   processing: { energy: 1.0, duration: 1.0 },
-  flags: basicFlags, color: 0xD8D8D8, set: 'metallic'
+  flags: ['noIngot'], color: 0xD8D8D8, set: 'metallic'
 })
 
 registerMaterial('carbon', {
   display: 'Carbon', element: 'C',
   processing: { energy: 1.0, duration: 1.0 },
-  flags: basicFlags, color: 0x292929, set: 'dull'
+  flags: ['noIngot'], color: 0x292929, set: 'dull'
 })
 
 registerMaterial('chlorine', {
   display: 'Chlorine', element: 'Cl',
   gaseous: true,
+  molten: false,
   processing: { energy: 1.0, duration: 1.0 },
-  flags: ['noIngot'], color: 0xFFFF00, set: 'dull'
+  flags: ['noIngot', 'noDust'], color: 0xFFFF00, set: 'dull'
 })
 
 registerMaterial('chromium', {
@@ -141,7 +142,7 @@ registerMaterial('helium', {
   liquid: true,
   temperature: 4,
   processing: { energy: 1.0, duration: 1.0 },
-  flags: ['noIngot'], color: 0xF5F0D0, set: 'dull'
+  flags: ['noIngot', 'noDust'], color: 0xF5F0D0, set: 'dull'
 })
 
 registerMaterial('hydrogen', {
@@ -275,14 +276,14 @@ registerMaterial('potassium', {
   display: 'Potassium', element: 'K',
   molten: true,
   processing: { energy: 2.5, duration: 0.4 },
-  flags: basicFlags, color: 0x6EE0AA, set: 'metallic'
+  flags: ['noIngot'], color: 0x6EE0AA, set: 'metallic'
 })
 
 registerMaterial('sodium', {
   display: 'Sodium', element: "Na",
   molten: true,
   processing: { energy: 2.5, duration: 0.4},
-  flags: basicFlags, color: 0xC79799, set: 'metallic'
+  flags: ['noIngot'], color: 0xC79799, set: 'metallic'
 })
 
 registerMaterial('silicon', {
@@ -704,9 +705,35 @@ registerMaterial('igneous_alloy', {
 registerMaterial('brass', {
   display: 'Brass',
   molten: true,
+  infusion: true,
+  temperature: 830,
   composition: [['copper', 1], ['zinc', 1]],
   processing: { energy: 1.5, duration: 1.5 },
   flags: basicFlags, color: 0x97593C, set: 'shiny'
+})
+
+registerMaterial('osmic-brass', {
+  display: 'Osmic-Brass',
+  infusion: true,
+  temperature: 1300,
+  composition: [['brass', 1], ['osmium', 1]],
+  flags: [], color: 0x846F6C, set: 'metallic'
+})
+
+registerMaterial('refined_obsidian', {
+  display: 'Refined Obsidian',
+  composition: [['obsidian', 1], ['diamond', 1]],
+  molten: true,
+  temperature: 2650,
+  flags: extendedFlags, color: 0x8067aa, set: 'metallic'
+})
+
+registerMaterial('refined_glowstone', {
+  display: 'Refined Glowstone',
+  composition: [['obsidian', 1], ['diamond', 1]],
+  molten: true,
+  temperature: 2650,
+  flags: extendedFlags, color: 0x8067aa, set: 'metallic'
 })
 
 registerMaterial('bronze', {

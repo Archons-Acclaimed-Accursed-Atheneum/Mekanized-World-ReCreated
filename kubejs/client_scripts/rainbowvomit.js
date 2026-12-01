@@ -1,3 +1,4 @@
+
 // kubejs/client_scripts/rainbowvomit.js
 
 // ============================================================
@@ -70,13 +71,13 @@ ClientEvents.lang('en_us', event => {
       )
     }
 
-        if (itemFlags.includes('Block')) {
+    // Block
+    if (itemFlags.includes('Block')) {
       event.renameItem(
         'kubejs:' + mat.id + '_block',
         prefix + mat.display + ' Block'
       )
     }
-  
 
     // Hot ingot
     if (itemFlags.includes('Ingot') && !mat.flags.includes('noHot')) {
@@ -106,7 +107,7 @@ ClientEvents.lang('en_us', event => {
         prefix + 'Liquid ' + mat.display + ' Bucket'
       )
     }
-    
+
     if (mat.molten === true) {
       event.add(
         'fluid_type.kubejs.molten_' + mat.id,
@@ -117,8 +118,8 @@ ClientEvents.lang('en_us', event => {
         'kubejs:molten_' + mat.id + '_bucket',
         prefix + 'Molten ' + mat.display + ' Bucket'
       )
-    } 
-    
+    }
+
     if (mat.gaseous === true) {
       event.add(
         'fluid_type.kubejs.' + mat.id,
@@ -128,6 +129,14 @@ ClientEvents.lang('en_us', event => {
       event.renameItem(
         'kubejs:' + mat.id + '_bucket',
         prefix + mat.display + ' Bucket'
+      )
+    }
+
+    // Infusion type display names
+    if (mat.infusion === true) {
+      event.add(
+        'chemical.kubejs.' + mat.id,
+        prefix + mat.display + ' Infusion'
       )
     }
   }
@@ -203,7 +212,7 @@ var createTemperatureTooltip = function(mat) {
     return Text.of('Temperature: ' + temp + ' K (Cold)').aqua()
   } else if (temp <= 1200) {
     return Text.of('Temperature: ' + temp + ' K').darkGray()
-  } else if (temp <= 1800) {
+  } else if (temp <= 385000) {
     return Text.of('Temperature: ' + temp + ' K (Molten)').red()
   } else {
     return Text.of('Temperature: ' + temp + ' K (Plasma)').gold()
@@ -214,12 +223,12 @@ var createToxicityTooltip = function(mat) {
   if (!mat.toxicity) return null
 
   var messages = {
-  respiratory:  'Toxic: Permanent Poison after 10 seconds',
-  systemic:    'Toxic: Escalating Poison after 40 seconds (every 30 seconds)',
-  nausea:     'Toxic: Causes immediate Nausea',
-  neuro:    'Toxic: Wither after 40 seconds; additional effects after 180 and 420 seconds',
-  neutronium: 'Toxic: Weakness, Slowness and Wither after 90 seconds'
-}
+    respiratory: 'Toxic: Permanent Poison after 10 seconds',
+    systemic: 'Toxic: Escalating Poison after 40 seconds (every 30 seconds)',
+    nausea: 'Toxic: Causes immediate Nausea',
+    neuro: 'Toxic: Wither after 40 seconds; additional effects after 180 and 420 seconds',
+    neutronium: 'Toxic: Weakness, Slowness and Wither after 90 seconds'
+  }
 
   var message = messages[mat.toxicity.type]
   if (!message) return null
@@ -227,7 +236,21 @@ var createToxicityTooltip = function(mat) {
   return Text.of(message).red()
 }
 
+// Solid material tooltip: composition + toxicity
 var createMaterialTooltip = function(mat) {
+  var tooltip = []
+
+  var composition = createComposition(mat)
+  if (composition) tooltip.push(composition)
+
+  var toxicity = createToxicityTooltip(mat)
+  if (toxicity) tooltip.push(toxicity)
+
+  return tooltip
+}
+
+// Liquid bucket tooltip: composition + temperature + toxicity
+var createLiquidTooltip = function(mat) {
   var tooltip = []
 
   var composition = createComposition(mat)
@@ -241,6 +264,13 @@ var createMaterialTooltip = function(mat) {
   return tooltip
 }
 
+// Molten bucket tooltip: temperature only
+var createMoltenTooltip = function(mat) {
+  return [
+    createTemperatureTooltip(mat)
+  ]
+}
+
 // ============================================================
 // ITEM TOOLTIP REGISTRATION
 // ============================================================
@@ -249,7 +279,7 @@ ItemEvents.modifyTooltips(event => {
   for (var mat of global.MATERIALS) {
     var tooltip = createMaterialTooltip(mat)
 
-        // Dust
+    // Dust
     if (!mat.flags.includes('noDust')) {
       event.add('kubejs:' + mat.id + '_dust', tooltip)
     }
@@ -268,8 +298,6 @@ ItemEvents.modifyTooltips(event => {
       event.add('kubejs:' + mat.id + '_' + flagData.id, tooltip)
     }
 
-    
-
     // Hot ingots
     if (itemFlags.includes('Ingot') && !mat.flags.includes('noHot')) {
       event.add('kubejs:' + mat.id + '_hot_ingot', tooltip)
@@ -280,20 +308,23 @@ ItemEvents.modifyTooltips(event => {
       event.add('kubejs:' + mat.id + '_gem', tooltip)
     }
 
-    // Fluid buckets
-    var bucketId = null
-
+    // Liquid buckets
     if (mat.liquid === true) {
-      bucketId = 'kubejs:liquid_' + mat.id + '_bucket'
-    } else if (mat.molten === true) {
-      bucketId = 'kubejs:molten_' + mat.id + '_bucket'
+      event.add(
+        'kubejs:liquid_' + mat.id + '_bucket',
+        createLiquidTooltip(mat)
+      )
     }
 
-    if (bucketId) {
-      event.add(bucketId, tooltip)
+    // Molten buckets
+    if (mat.molten === true) {
+      event.add(
+        'kubejs:molten_' + mat.id + '_bucket',
+        createMoltenTooltip(mat)
+      )
     }
   }
 
-  // darrel
+  // Darrel
   event.add('kubejs:darrel', Text.of('Composition: :3').yellow())
 })

@@ -20,7 +20,7 @@
 
 [General]
 	#Defines the _default_ color for machine casings as items or blocks. (Hex color with alpha at start) Has to be defined both server and clientside!
-	general_casing_color = "#FFFF4900"
+	general_casing_color = "#FF00FFC0"
 	#Defines the _default_ color for EMI/JEI chance text color. (Hex color without alpha) Has to be defined both server and clientside!
 	chance_color = "#FFFFFF"
 	#Defines the time in ticks that the machine should check for a structure update.
@@ -57,6 +57,11 @@
 	# Default: 64
 	# Range: > 1
 	max_vein_number = 64
+	#Defines the amount in ticks between a place or break operation (block)
+	#for the auto placer and auto breaker. Default: 5 ticks (1/4 s)
+	# Default: 5
+	# Range: > 1
+	delay = 5
 
 [Rendering]
 	#The time in milliseconds the structure requirement
