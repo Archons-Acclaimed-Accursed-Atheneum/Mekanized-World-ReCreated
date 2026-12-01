@@ -717,7 +717,7 @@ registerMaterial('osmic-brass', {
   infusion: true,
   temperature: 1300,
   composition: [['brass', 1], ['osmium', 1]],
-  flags: [], color: 0x846F6C, set: 'metallic'
+  flags: basicFlags, color: 0x846F6C, set: 'metallic'
 })
 
 registerMaterial('refined_obsidian', {
@@ -730,10 +730,10 @@ registerMaterial('refined_obsidian', {
 
 registerMaterial('refined_glowstone', {
   display: 'Refined Glowstone',
-  composition: [['obsidian', 1], ['diamond', 1]],
+  composition: [['glowstone', 1], ['diamond', 1]],
   molten: true,
   temperature: 2650,
-  flags: extendedFlags, color: 0x8067aa, set: 'metallic'
+  flags: extendedFlags.concat('noDust'), color: 0xfcfac8, set: 'metallic'
 })
 
 registerMaterial('bronze', {

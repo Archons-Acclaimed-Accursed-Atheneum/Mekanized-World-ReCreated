@@ -86,8 +86,18 @@
 				to_observe: "kubejs:darrel"
 				type: "observation"
 			}]
-			x: 0.0d
+			x: 1.0d
 			y: -3.0d
+		}
+		{
+			dependencies: ["12CE418869E8851B"]
+			id: "3D89C9D0A3CDE442"
+			tasks: [{
+				id: "22625CC1BEF21055"
+				type: "checkmark"
+			}]
+			x: 3.0d
+			y: -1.0d
 		}
 	]
 }

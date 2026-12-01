@@ -151,7 +151,7 @@ early.shaped('4x create:belt_connector', [
 'PPP',
 'PPP'
 ], {
-P: 'industrialforegoing:plastic'
+P: 'tfmg:plastic_sheet'
 })
 
 early.shaped('industrialforegoing:machine_frame_pity', [
@@ -175,9 +175,9 @@ early.shaped('industrialforegoing:dissolution_chamber', [
     'BFB',
     'GDG'
     ], {
-P: 'industrialforegoing:plastic',
+P: 'tfmg:plastic_sheet',
 C: '#c:chests/wooden',
-B: 'mekanism:ultimate_control_circuit',
+B: 'mekanism:advanced_control_circuit',
 F: 'industrialforegoing:machine_frame_pity',
 G: 'kubejs:gold_gear',
 D: 'industrialforegoing:diamond_gear'
@@ -215,10 +215,11 @@ A: 'mekanism_extras:alloy_radiance',
 M: 'mekanism:ultimate_infusing_factory'
 }).id('mekanismengineering:circuit_forge')
 
-early.recipes.mekanism.metallurgic_infusing('mekanism:basic_control_circuit', 'create_new_age:blank_circuit', '160x kubejs:osmic-brass').id('mekanism:control_circuit/basic')
+early.recipes.mekanism.metallurgic_infusing('mekanism:basic_control_circuit', 'create_new_age:blank_circuit', '40x kubejs:osmic-brass').id('mekanism:control_circuit/basic')
 early.replaceInput({id: /mekmm:cnc_.*/}, '#mekanism:alloys/basic', '#mekanism:alloys/infused')
 Object.entries({
   osmium: '200x mekanism:osmium',
+ 'osmic-brass': '40x kubejs:osmic-brass',
   brass: '80x kubejs:brass',
   redstone: '40x mekanism:redstone',
   diamond: '40x mekanism:diamond',
@@ -226,16 +227,34 @@ Object.entries({
   carbon: '40x mekanism:carbon',
   tin: '40x mekanism:tin',
   refined_obsidian: '40x mekanism:refined_obsidian'
+
 }).forEach(([input, output]) => {
   infusionconvert(early, input, output)
 })
 
 
 CM('custommachinery:infusion_mixer', 5)
-.requireChemical('200x mekanism:osmium')
-.requireChemical('20x kubejs:brass')
-.produceChemical('40x kubejs:osmic-brass')
+.requireChemical('25x mekanism:osmium')
+.requireChemical('5x kubejs:brass')
+.produceChemical('10x kubejs:osmic-brass')
 .singleCore()
 .requireEnergyPerTick(200)
 .id('mekanized_machinery:osmic-brass_infusion')
+
+early.shaped('industrialforegoing:material_stonework_factory', [
+'RCR',
+'PFU',
+'GSG'
+], {
+R: 'tfmg:rubber_sheet',
+C: '#c:player_workstations/crafting_tables',
+P: 'minecraft:diamond_pickaxe',
+F: 'industrialforegoing:machine_frame_pity',
+U: 'minecraft:furnace',
+G: 'kubejs:gold_gear',
+S: 'industrialforegoing:pink_slime'
+}).id('industrialforegoing:material_stonework_factory')
+
+early.recipes.createFilling(Item.of('industrialforegoing:pink_slime'), ['slime_ball', Fluid.of('industrialforegoing:pink_slime', 400)])
+
 })

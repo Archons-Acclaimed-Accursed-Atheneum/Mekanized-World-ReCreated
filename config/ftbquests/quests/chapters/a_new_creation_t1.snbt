@@ -1,0 +1,93 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "a_new_creation_t1"
+	group: "248694625BF03635"
+	icon: {
+		id: "mekanism:basic_control_circuit"
+	}
+	id: "14BAC4891D0ACC79"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "79E7FD7FC030CE0D"
+			tasks: [{
+				id: "1707F563E19A78E8"
+				item: { count: 1, id: "minecraft:crafting_table" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "57CB30AD5BA58D75"
+			tasks: [{
+				dimension: "minecraft:the_nether"
+				id: "76C46FF4F56EB8A5"
+				type: "dimension"
+			}]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"542D5F3F34E526BE"
+				"6695D1E9F935D1D1"
+			]
+			id: "3D026BBAFD6208EE"
+			tasks: [{
+				id: "0015661B70ACC866"
+				item: { count: 1, id: "kubejs:igneous_alloy_dust" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["189993FC03D18FE9"]
+			id: "542D5F3F34E526BE"
+			tasks: [{
+				id: "7242C70A5CB436AC"
+				item: { count: 1, id: "createdieselgenerators:hammer" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 4.0d
+		}
+		{
+			id: "6695D1E9F935D1D1"
+			tasks: [
+				{
+					id: "6557263AE649592B"
+					item: { count: 1, id: "minecraft:andesite" }
+					type: "item"
+				}
+				{
+					id: "218FD7609E088D21"
+					item: { count: 1, id: "minecraft:diorite" }
+					type: "item"
+				}
+				{
+					id: "427A65D719454690"
+					item: { count: 1, id: "minecraft:granite" }
+					type: "item"
+				}
+			]
+			x: -3.5d
+			y: 5.0d
+		}
+		{
+			dependencies: ["79E7FD7FC030CE0D"]
+			id: "189993FC03D18FE9"
+			tasks: [{
+				id: "1ECE97722A16FA3D"
+				item: { count: 1, id: "minecraft:furnace" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 1.5d
+		}
+	]
+}

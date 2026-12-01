@@ -11,5 +11,9 @@ ServerEvents.recipes(bugs => {
 
     bugs.replaceInput({}, 'tfmg:copper_spool', 'kubejs:copper_spool')
     bugs.replaceInput({}, 'tfmg:aluminum_spool', 'kubejs:aluminum_spool')
+
+    bugs.replaceInput({}, '#c:plastics', 'tfmg:plastic_sheet')
+    bugs.replaceInput({}, 'industrialforegoing:plastic', 'tfmg:plastic_sheet')
     
+    bugs.replaceInput({id: 'create:compacting/blaze_cake'}, '#c:eggs', '#minecraft:coals')
 })
